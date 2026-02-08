@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>工作天倒數器（台灣版）</title>
+  <meta name="description" content="把『3 個工作天內』這種說不清的期限，變成一個明確日期。支援自訂假日清單。" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="logo">TW</div>
+      <div>
+        <div class="name">工作天倒數器</div>
+        <div class="tag">把「X 個工作天」換算成確切日期（台灣常用：週六日休）</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="btnShare" class="btn ghost" type="button">複製分享連結</button>
+      <button id="btnReset" class="btn danger" type="button">重設</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>輸入</h2>
+      <div class="row">
+        <label class="field">
+          <span>起算日（通常是通知/下單/寄出那天）</span>
+          <input id="startDate" type="date" />
+        </label>
+        <label class="field">
+          <span>起算規則</span>
+          <select id="startRule">
+            <option value="next">從「隔天」開始算（常見：隔一個工作天）</option>
+            <option value="same">從「當天」開始算（較少見）</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>工作天數（N）</span>
+          <input id="days" type="number" min="0" step="1" value="3" />
+        </label>
+      </div>
+
+      <div class="row">
+        <label class="field">
+          <span>週末</span>
+          <select id="weekend">
+            <option value="sat-sun">週六＋週日不算工作天（台灣最常見）</option>
+            <option value="sun">只有週日不算工作天</option>
+          </select>
+        </label>
+        <label class="field grow">
+          <span>排除假日（每行一個 YYYY-MM-DD）</span>
+          <textarea id="holidays" rows="4" placeholder="例如：\n2026-02-28\n2026-04-04"></textarea>
+        </label>
+      </div>
+
+      <div class="row">
+        <button id="btnCalc" class="btn" type="button">計算</button>
+        <button id="btnCopy" class="btn ghost" type="button" disabled>複製結果文字</button>
+      </div>
+
+      <div id="errors" class="errors"></div>
+    </section>
+
+    <section class="card">
+      <h2>結果</h2>
+      <div id="result" class="result empty">填好上面的欄位後按「計算」。</div>
+      <p class="hint">註：不同公司/法規對「工作天」定義可能不同（是否含國定假日、是否算當天）。這個工具的價值是：把規則說清楚、算出一致的日期。</p>
+    </section>
+
+    <section class="card">
+      <h2>痛點證據（公開連結）</h2>
+      <ul class="links">
+        <li>Reddit 討論：「business days」不等於一般日曆天 <a href="https://www.reddit.com/r/Adulting/comments/1pua6c0/i_just_learned_that_business_days_dont_mean/" target="_blank" rel="noreferrer">link</a></li>
+        <li>Reddit：24 business hours 到底怎麼算 <a href="https://www.reddit.com/r/words/comments/1ok29ic/what_do_you_understand_from_24_business_hours_1/" target="_blank" rel="noreferrer">link</a></li>
+      </ul>
+    </section>
+
+    <footer class="footer">Built for GitHub Pages · <span id="ver"></span></footer>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
